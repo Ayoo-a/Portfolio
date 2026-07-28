@@ -34,7 +34,13 @@ function Skills() {
                     >
                         {skillsData.map((skill, id) => (
                             <div className="skill--box" key={id} style={skillBoxStyle}>
-                                <img src={skillsImage(skill)} alt={skill} />
+                                <img
+                                    src={skillsImage(skill)}
+                                    alt={skill}
+                                    onError={(e) => {
+                                        e.currentTarget.style.display = 'none';
+                                    }}
+                                />
                                 <h3 style={{color: theme.tertiary}}>
                                     {skill}
                                 </h3>

@@ -82,6 +82,7 @@ export const skillsImage = (skill) => {
         case 'gcp':
             return gcp;
         case 'html':
+        case 'html5':
             return html;
         case 'photoshop':
             return photoshop;
@@ -94,16 +95,19 @@ export const skillsImage = (skill) => {
         case 'after effects':
             return afterEffects;
         case 'css':
+        case 'css3':
             return css;
         case 'angular':
             return angular;
         case 'javascript':
             return javascript;
         case 'next js':
+        case 'next.js':
             return nextJS;
         case 'nuxt js':
             return nuxtJS;
         case 'react':
+        case 'react.js':
             return react;
         case 'svelte':
             return svelte;
@@ -128,8 +132,10 @@ export const skillsImage = (skill) => {
         case 'postgresql':
             return postgresql;
         case 'tailwind':
+        case 'tailwind css':
             return tailwind;
         case 'vitejs':
+        case 'vite':
             return vitejs;
         case 'vuetifyjs':
             return vuetifyjs;
@@ -230,4 +236,50 @@ export const skillsImage = (skill) => {
         default:
             break;
     }
+
+    // Fallback: fetch from the Simple Icons CDN for anything not bundled locally.
+    // If the slug is wrong or doesn't exist, the <img onError> in Skills.jsx hides it safely.
+    const cdnSlugs = {
+        'node.js': 'nodedotjs',
+        'node': 'nodedotjs',
+        'express.js': 'express',
+        'express': 'express',
+        'chakra ui': 'chakraui',
+        'sass/scss': 'sass',
+        'styled components': 'styledcomponents',
+        'redux': 'redux',
+        'webpack': 'webpack',
+        'github': 'github',
+        'npm': 'npm',
+        'yarn': 'yarn',
+        'jest': 'jest',
+        'react testing library': 'testinglibrary',
+        'cypress': 'cypress',
+        'pwa': 'pwa',
+        'graphql': 'graphql',
+        'websockets': 'socketdotio',
+        'scikit-learn': 'scikitlearn',
+        'pandas': 'pandas',
+        'langchain': 'langchain',
+        'hugging face': 'huggingface',
+        'openai apis': 'openai',
+        'anthropic claude': 'anthropic',
+        'linux': 'linux',
+        'shell scripting': 'gnubash',
+        'aws': 'amazonaws',
+        'lambda': 'awslambda',
+        'ec2': 'amazonec2',
+        's3': 'amazons3',
+        'dynamodb': 'amazondynamodb',
+        'cloudfront': 'amazoncloudfront',
+        'cloudformation': 'amazonaws',
+        'api gateway': 'amazonapigateway',
+    };
+
+    const slug = cdnSlugs[skillID];
+    if (slug) {
+        return `https://cdn.simpleicons.org/${slug}`;
+    }
+
+    return undefined;
 }
