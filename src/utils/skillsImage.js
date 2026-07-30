@@ -168,6 +168,13 @@ export const skillsImage = (skill) => {
         case 'adobe audition':
             return adobeaudition;
         case 'aws':
+        case 'lambda':
+        case 'ec2':
+        case 's3':
+        case 'dynamodb':
+        case 'cloudfront':
+        case 'cloudformation':
+        case 'api gateway':
             return aws;
         case 'deno':
             return deno;
@@ -238,7 +245,9 @@ export const skillsImage = (skill) => {
     }
 
     // Fallback: fetch from the Simple Icons CDN for anything not bundled locally.
-    // If the slug is wrong or doesn't exist, the <img onError> in Skills.jsx hides it safely.
+    // This CDN renders icons in their actual brand color (jsDelivr's raw files are
+    // black-only and would be invisible on a dark background).
+    // If a slug is wrong or the icon doesn't exist, <img onError> in Skills.jsx hides it safely.
     const cdnSlugs = {
         'node.js': 'nodedotjs',
         'node': 'nodedotjs',
@@ -266,14 +275,6 @@ export const skillsImage = (skill) => {
         'anthropic claude': 'anthropic',
         'linux': 'linux',
         'shell scripting': 'gnubash',
-        'aws': 'amazonaws',
-        'lambda': 'awslambda',
-        'ec2': 'amazonec2',
-        's3': 'amazons3',
-        'dynamodb': 'amazondynamodb',
-        'cloudfront': 'amazoncloudfront',
-        'cloudformation': 'amazonaws',
-        'api gateway': 'amazonapigateway',
     };
 
     const slug = cdnSlugs[skillID];
